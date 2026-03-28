@@ -1,0 +1,948 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Java — Referência de Sintaxe</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,500;0,700;1,400&family=Syne:wght@400;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link href="style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <header>
+      <div class="header-inner">
+        <div class="badge">☕ Referência Rápida</div>
+        <h1>Java <span>Sintaxe</span></h1>
+        <p class="subtitle">
+          // consulte sempre que precisar — lógica de programação
+        </p>
+      </div>
+    </header>
+
+    <nav>
+      <ul>
+        <li><a href="#tipos">Tipos</a></li>
+        <li><a href="#operadores">Operadores</a></li>
+        <li><a href="#controle">Controle</a></li>
+        <li><a href="#arrays">Arrays</a></li>
+        <li><a href="#metodos">Métodos</a></li>
+        <li><a href="#oop">OOP</a></li>
+        <li><a href="#excecoes">Exceções</a></li>
+        <li><a href="#colecoes">Coleções</a></li>
+        <li><a href="#strings">Strings</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <!-- TIPOS DE DADOS -->
+      <section id="tipos">
+        <div class="section-header">
+          <span class="section-icon">📦</span>
+          <h2>Tipos de Dados & Variáveis</h2>
+        </div>
+        <div class="section-body">
+          <div class="grid-2">
+            <div>
+              <div class="label">Primitivos</div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Tipo</th>
+                    <th>Tamanho</th>
+                    <th>Exemplo</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="ty">byte</span></td>
+                    <td>8 bits</td>
+                    <td><span class="nu">127</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="ty">short</span></td>
+                    <td>16 bits</td>
+                    <td><span class="nu">32767</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="ty">int</span></td>
+                    <td>32 bits</td>
+                    <td><span class="nu">2_147_483_647</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="ty">long</span></td>
+                    <td>64 bits</td>
+                    <td><span class="nu">9L</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="ty">float</span></td>
+                    <td>32 bits</td>
+                    <td><span class="nu">3.14f</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="ty">double</span></td>
+                    <td>64 bits</td>
+                    <td><span class="nu">3.14</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="ty">char</span></td>
+                    <td>16 bits</td>
+                    <td><span class="st">'A'</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="ty">boolean</span></td>
+                    <td>1 bit</td>
+                    <td>
+                      <span class="kw">true</span> /
+                      <span class="kw">false</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div>
+              <div class="label">Declaração de Variáveis</div>
+              <div class="code-block">
+                <div class="code-title">variáveis</div>
+                <pre><span class="cm">// Declaração simples</span>
+<span class="ty">int</span> <span class="va">idade</span> <span class="op">=</span> <span class="nu">25</span>;
+<span class="ty">double</span> <span class="va">preco</span> <span class="op">=</span> <span class="nu">9.99</span>;
+<span class="ty">String</span> <span class="va">nome</span> <span class="op">=</span> <span class="st">"Java"</span>;
+<span class="ty">boolean</span> <span class="va">ativo</span> <span class="op">=</span> <span class="kw">true</span>;
+<span class="ty">char</span> <span class="va">letra</span> <span class="op">=</span> <span class="st">'J'</span>;
+
+<span class="cm">// Constante</span>
+<span class="kw">final</span> <span class="ty">int</span> <span class="va">MAX</span> <span class="op">=</span> <span class="nu">100</span>;
+
+<span class="cm">// Inferência de tipo (Java 10+)</span>
+<span class="kw">var</span> <span class="va">lista</span> <span class="op">=</span> <span class="kw">new</span> <span class="ty">ArrayList</span><span class="op">&lt;</span><span class="ty">String</span><span class="op">&gt;</span>();
+
+<span class="cm">// Casting</span>
+<span class="ty">double</span> <span class="va">d</span> <span class="op">=</span> <span class="nu">9.7</span>;
+<span class="ty">int</span> <span class="va">i</span> <span class="op">=</span> (<span class="ty">int</span>) <span class="va">d</span>; <span class="cm">// → 9</span></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- OPERADORES -->
+      <section id="operadores">
+        <div class="section-header">
+          <span class="section-icon">⚡</span>
+          <h2>Operadores</h2>
+        </div>
+        <div class="section-body">
+          <div class="grid-3">
+            <div>
+              <div class="label">Aritméticos</div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Op</th>
+                    <th>Descrição</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>+</code></td>
+                    <td>Adição</td>
+                  </tr>
+                  <tr>
+                    <td><code>-</code></td>
+                    <td>Subtração</td>
+                  </tr>
+                  <tr>
+                    <td><code>*</code></td>
+                    <td>Multiplicação</td>
+                  </tr>
+                  <tr>
+                    <td><code>/</code></td>
+                    <td>Divisão</td>
+                  </tr>
+                  <tr>
+                    <td><code>%</code></td>
+                    <td>Módulo (resto)</td>
+                  </tr>
+                  <tr>
+                    <td><code>++</code></td>
+                    <td>Incremento</td>
+                  </tr>
+                  <tr>
+                    <td><code>--</code></td>
+                    <td>Decremento</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div>
+              <div class="label">Comparação & Lógicos</div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Op</th>
+                    <th>Descrição</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>==</code></td>
+                    <td>Igual a</td>
+                  </tr>
+                  <tr>
+                    <td><code>!=</code></td>
+                    <td>Diferente</td>
+                  </tr>
+                  <tr>
+                    <td><code>&gt; / &lt;</code></td>
+                    <td>Maior / Menor</td>
+                  </tr>
+                  <tr>
+                    <td><code>&gt;= / &lt;=</code></td>
+                    <td>Maior ou igual</td>
+                  </tr>
+                  <tr>
+                    <td><code>&&</code></td>
+                    <td>E lógico (AND)</td>
+                  </tr>
+                  <tr>
+                    <td><code>||</code></td>
+                    <td>Ou lógico (OR)</td>
+                  </tr>
+                  <tr>
+                    <td><code>!</code></td>
+                    <td>Negação (NOT)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div>
+              <div class="label">Atribuição & Ternário</div>
+              <div class="code-block">
+                <pre><span class="cm">// Atribuição composta</span>
+<span class="va">x</span> <span class="op">+=</span> <span class="nu">5</span>;  <span class="cm">// x = x + 5</span>
+<span class="va">x</span> <span class="op">-=</span> <span class="nu">3</span>;
+<span class="va">x</span> <span class="op">*=</span> <span class="nu">2</span>;
+<span class="va">x</span> <span class="op">/=</span> <span class="nu">4</span>;
+<span class="va">x</span> <span class="op">%=</span> <span class="nu">3</span>;
+
+<span class="cm">// Operador ternário</span>
+<span class="ty">String</span> <span class="va">res</span> <span class="op">=</span>
+  (<span class="va">x</span> <span class="op">&gt;</span> <span class="nu">0</span>)
+  <span class="op">?</span> <span class="st">"positivo"</span>
+  <span class="op">:</span> <span class="st">"negativo"</span>;</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTROLE DE FLUXO -->
+      <section id="controle">
+        <div class="section-header">
+          <span class="section-icon">🔀</span>
+          <h2>Controle de Fluxo</h2>
+        </div>
+        <div class="section-body">
+          <div class="grid-2">
+            <div>
+              <div class="code-block">
+                <div class="code-title">if / else if / else</div>
+                <pre><span class="kw">if</span> (<span class="va">nota</span> <span class="op">&gt;=</span> <span class="nu">7</span>) {
+    <span class="ty">System</span>.<span class="me">out</span>.<span class="me">println</span>(<span class="st">"Aprovado"</span>);
+} <span class="kw">else if</span> (<span class="va">nota</span> <span class="op">&gt;=</span> <span class="nu">5</span>) {
+    <span class="ty">System</span>.<span class="me">out</span>.<span class="me">println</span>(<span class="st">"Recuperação"</span>);
+} <span class="kw">else</span> {
+    <span class="ty">System</span>.<span class="me">out</span>.<span class="me">println</span>(<span class="st">"Reprovado"</span>);
+}</pre>
+              </div>
+              <br />
+              <div class="code-block">
+                <div class="code-title">switch</div>
+                <pre><span class="kw">switch</span> (<span class="va">dia</span>) {
+    <span class="kw">case</span> <span class="nu">1</span>:
+        <span class="ty">System</span>.<span class="me">out</span>.<span class="me">println</span>(<span class="st">"Segunda"</span>);
+        <span class="kw">break</span>;
+    <span class="kw">case</span> <span class="nu">2</span>:
+        <span class="ty">System</span>.<span class="me">out</span>.<span class="me">println</span>(<span class="st">"Terça"</span>);
+        <span class="kw">break</span>;
+    <span class="kw">default</span>:
+        <span class="ty">System</span>.<span class="me">out</span>.<span class="me">println</span>(<span class="st">"Outro"</span>);
+}
+
+<span class="cm">// Switch expression (Java 14+)</span>
+<span class="ty">String</span> <span class="va">nome</span> <span class="op">=</span> <span class="kw">switch</span> (<span class="va">dia</span>) {
+    <span class="kw">case</span> <span class="nu">1</span> <span class="op">-&gt;</span> <span class="st">"Segunda"</span>;
+    <span class="kw">case</span> <span class="nu">2</span> <span class="op">-&gt;</span> <span class="st">"Terça"</span>;
+    <span class="kw">default</span> <span class="op">-&gt;</span> <span class="st">"Desconhecido"</span>;
+};</pre>
+              </div>
+            </div>
+            <div>
+              <div class="code-block">
+                <div class="code-title">for / for-each</div>
+                <pre><span class="cm">// for tradicional</span>
+<span class="kw">for</span> (<span class="ty">int</span> <span class="va">i</span> <span class="op">=</span> <span class="nu">0</span>; <span class="va">i</span> <span class="op">&lt;</span> <span class="nu">10</span>; <span class="va">i</span><span class="op">++</span>) {
+    <span class="ty">System</span>.<span class="me">out</span>.<span class="me">println</span>(<span class="va">i</span>);
+}
+
+<span class="cm">// for-each</span>
+<span class="ty">int</span>[] <span class="va">nums</span> <span class="op">=</span> {<span class="nu">1</span>, <span class="nu">2</span>, <span class="nu">3</span>};
+<span class="kw">for</span> (<span class="ty">int</span> <span class="va">n</span> : <span class="va">nums</span>) {
+    <span class="ty">System</span>.<span class="me">out</span>.<span class="me">println</span>(<span class="va">n</span>);
+}</pre>
+              </div>
+              <br />
+              <div class="code-block">
+                <div class="code-title">while / do-while</div>
+                <pre><span class="cm">// while</span>
+<span class="ty">int</span> <span class="va">i</span> <span class="op">=</span> <span class="nu">0</span>;
+<span class="kw">while</span> (<span class="va">i</span> <span class="op">&lt;</span> <span class="nu">5</span>) {
+    <span class="ty">System</span>.<span class="me">out</span>.<span class="me">println</span>(<span class="va">i</span>);
+    <span class="va">i</span><span class="op">++</span>;
+}
+
+<span class="cm">// do-while (executa ao menos 1x)</span>
+<span class="kw">do</span> {
+    <span class="ty">System</span>.<span class="me">out</span>.<span class="me">println</span>(<span class="va">i</span>);
+    <span class="va">i</span><span class="op">++</span>;
+} <span class="kw">while</span> (<span class="va">i</span> <span class="op">&lt;</span> <span class="nu">5</span>);
+
+<span class="cm">// break e continue</span>
+<span class="kw">for</span> (<span class="ty">int</span> <span class="va">j</span> <span class="op">=</span> <span class="nu">0</span>; <span class="va">j</span> <span class="op">&lt;</span> <span class="nu">10</span>; <span class="va">j</span><span class="op">++</span>) {
+    <span class="kw">if</span> (<span class="va">j</span> <span class="op">==</span> <span class="nu">3</span>) <span class="kw">continue</span>; <span class="cm">// pula</span>
+    <span class="kw">if</span> (<span class="va">j</span> <span class="op">==</span> <span class="nu">7</span>) <span class="kw">break</span>;    <span class="cm">// para</span>
+}</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ARRAYS -->
+      <section id="arrays">
+        <div class="section-header">
+          <span class="section-icon">📋</span>
+          <h2>Arrays</h2>
+        </div>
+        <div class="section-body">
+          <div class="grid-2">
+            <div class="code-block">
+              <div class="code-title">Array unidimensional</div>
+              <pre><span class="cm">// Declaração</span>
+<span class="ty">int</span>[] <span class="va">nums</span> <span class="op">=</span> <span class="kw">new</span> <span class="ty">int</span>[<span class="nu">5</span>];
+<span class="ty">int</span>[] <span class="va">nums</span> <span class="op">=</span> {<span class="nu">10</span>, <span class="nu">20</span>, <span class="nu">30</span>, <span class="nu">40</span>, <span class="nu">50</span>};
+
+<span class="cm">// Acessar elemento</span>
+<span class="va">nums</span>[<span class="nu">0</span>]; <span class="cm">// → 10 (índice começa em 0)</span>
+
+<span class="cm">// Tamanho</span>
+<span class="va">nums</span>.<span class="me">length</span>; <span class="cm">// → 5</span>
+
+<span class="cm">// Percorrer</span>
+<span class="kw">for</span> (<span class="ty">int</span> <span class="va">n</span> : <span class="va">nums</span>) {
+    <span class="ty">System</span>.<span class="me">out</span>.<span class="me">println</span>(<span class="va">n</span>);
+}
+
+<span class="cm">// Ordenar</span>
+<span class="ty">Arrays</span>.<span class="me">sort</span>(<span class="va">nums</span>);
+
+<span class="cm">// Copiar</span>
+<span class="ty">int</span>[] <span class="va">copia</span> <span class="op">=</span> <span class="ty">Arrays</span>.<span class="me">copyOf</span>(<span class="va">nums</span>, <span class="va">nums</span>.<span class="me">length</span>);</pre>
+            </div>
+            <div class="code-block">
+              <div class="code-title">Array multidimensional</div>
+              <pre><span class="cm">// Matriz 3x3</span>
+<span class="ty">int</span>[][] <span class="va">matriz</span> <span class="op">=</span> <span class="kw">new</span> <span class="ty">int</span>[<span class="nu">3</span>][<span class="nu">3</span>];
+<span class="ty">int</span>[][] <span class="va">matriz</span> <span class="op">=</span> {
+    {<span class="nu">1</span>, <span class="nu">2</span>, <span class="nu">3</span>},
+    {<span class="nu">4</span>, <span class="nu">5</span>, <span class="nu">6</span>},
+    {<span class="nu">7</span>, <span class="nu">8</span>, <span class="nu">9</span>}
+};
+
+<span class="cm">// Acessar</span>
+<span class="va">matriz</span>[<span class="nu">1</span>][<span class="nu">2</span>]; <span class="cm">// → 6</span>
+
+<span class="cm">// Percorrer</span>
+<span class="kw">for</span> (<span class="ty">int</span>[] <span class="va">linha</span> : <span class="va">matriz</span>) {
+    <span class="kw">for</span> (<span class="ty">int</span> <span class="va">val</span> : <span class="va">linha</span>) {
+        <span class="ty">System</span>.<span class="me">out</span>.<span class="me">print</span>(<span class="va">val</span> <span class="op">+</span> <span class="st">" "</span>);
+    }
+    <span class="ty">System</span>.<span class="me">out</span>.<span class="me">println</span>();
+}</pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MÉTODOS -->
+      <section id="metodos">
+        <div class="section-header">
+          <span class="section-icon">🔧</span>
+          <h2>Métodos</h2>
+        </div>
+        <div class="section-body">
+          <div class="grid-2">
+            <div>
+              <div class="code-block">
+                <div class="code-title">Estrutura de um método</div>
+                <pre><span class="cm">// modificador retorno nome(parâmetros)</span>
+<span class="kw">public static</span> <span class="ty">int</span> <span class="me">somar</span>(<span class="ty">int</span> <span class="va">a</span>, <span class="ty">int</span> <span class="va">b</span>) {
+    <span class="kw">return</span> <span class="va">a</span> <span class="op">+</span> <span class="va">b</span>;
+}
+
+<span class="cm">// Sem retorno (void)</span>
+<span class="kw">public static void</span> <span class="me">saudar</span>(<span class="ty">String</span> <span class="va">nome</span>) {
+    <span class="ty">System</span>.<span class="me">out</span>.<span class="me">println</span>(<span class="st">"Olá, "</span> <span class="op">+</span> <span class="va">nome</span>);
+}
+
+<span class="cm">// Chamando</span>
+<span class="ty">int</span> <span class="va">resultado</span> <span class="op">=</span> <span class="me">somar</span>(<span class="nu">3</span>, <span class="nu">4</span>);
+<span class="me">saudar</span>(<span class="st">"João"</span>);</pre>
+              </div>
+              <br />
+              <div class="code-block">
+                <div class="code-title">Sobrecarga (overloading)</div>
+                <pre><span class="kw">public static</span> <span class="ty">int</span> <span class="me">somar</span>(<span class="ty">int</span> <span class="va">a</span>, <span class="ty">int</span> <span class="va">b</span>) {
+    <span class="kw">return</span> <span class="va">a</span> <span class="op">+</span> <span class="va">b</span>;
+}
+<span class="kw">public static</span> <span class="ty">double</span> <span class="me">somar</span>(<span class="ty">double</span> <span class="va">a</span>, <span class="ty">double</span> <span class="va">b</span>) {
+    <span class="kw">return</span> <span class="va">a</span> <span class="op">+</span> <span class="va">b</span>;
+}
+<span class="cm">// Mesmo nome, parâmetros diferentes ✓</span></pre>
+              </div>
+            </div>
+            <div>
+              <div class="code-block">
+                <div class="code-title">Modificadores de acesso</div>
+                <pre><span class="kw">public</span>    <span class="cm">// visível em todo projeto</span>
+<span class="kw">private</span>   <span class="cm">// visível só na classe</span>
+<span class="kw">protected</span> <span class="cm">// visível na classe + subclasses</span>
+          <span class="cm">// (default) mesmo pacote</span></pre>
+              </div>
+              <br />
+              <div class="code-block">
+                <div class="code-title">Varargs (argumentos variáveis)</div>
+                <pre><span class="kw">public static</span> <span class="ty">int</span> <span class="me">somar</span>(<span class="ty">int</span><span class="op">...</span> <span class="va">nums</span>) {
+    <span class="ty">int</span> <span class="va">total</span> <span class="op">=</span> <span class="nu">0</span>;
+    <span class="kw">for</span> (<span class="ty">int</span> <span class="va">n</span> : <span class="va">nums</span>) <span class="va">total</span> <span class="op">+=</span> <span class="va">n</span>;
+    <span class="kw">return</span> <span class="va">total</span>;
+}
+<span class="me">somar</span>(<span class="nu">1</span>, <span class="nu">2</span>);
+<span class="me">somar</span>(<span class="nu">1</span>, <span class="nu">2</span>, <span class="nu">3</span>, <span class="nu">4</span>);</pre>
+              </div>
+              <br />
+              <div class="note">
+                💡 <strong>main</strong> é o ponto de entrada:
+                <code>public static void main(String[] args)</code>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- OOP -->
+      <section id="oop">
+        <div class="section-header">
+          <span class="section-icon">🏗️</span>
+          <h2>Orientação a Objetos (OOP)</h2>
+        </div>
+        <div class="section-body">
+          <div class="grid-2">
+            <div class="code-block">
+              <div class="code-title">Classe & Objeto</div>
+              <pre><span class="kw">public class</span> <span class="ty">Pessoa</span> {
+    <span class="cm">// Atributos</span>
+    <span class="kw">private</span> <span class="ty">String</span> <span class="va">nome</span>;
+    <span class="kw">private</span> <span class="ty">int</span> <span class="va">idade</span>;
+
+    <span class="cm">// Construtor</span>
+    <span class="kw">public</span> <span class="me">Pessoa</span>(<span class="ty">String</span> <span class="va">nome</span>, <span class="ty">int</span> <span class="va">idade</span>) {
+        <span class="kw">this</span>.<span class="va">nome</span> <span class="op">=</span> <span class="va">nome</span>;
+        <span class="kw">this</span>.<span class="va">idade</span> <span class="op">=</span> <span class="va">idade</span>;
+    }
+
+    <span class="cm">// Getters e Setters</span>
+    <span class="kw">public</span> <span class="ty">String</span> <span class="me">getNome</span>() { <span class="kw">return</span> <span class="va">nome</span>; }
+    <span class="kw">public void</span> <span class="me">setNome</span>(<span class="ty">String</span> <span class="va">nome</span>) {
+        <span class="kw">this</span>.<span class="va">nome</span> <span class="op">=</span> <span class="va">nome</span>;
+    }
+
+    <span class="cm">// Método</span>
+    <span class="kw">public void</span> <span class="me">apresentar</span>() {
+        <span class="ty">System</span>.<span class="me">out</span>.<span class="me">println</span>(
+            <span class="st">"Sou "</span> <span class="op">+</span> <span class="va">nome</span> <span class="op">+</span> <span class="st">", "</span> <span class="op">+</span> <span class="va">idade</span> <span class="op">+</span> <span class="st">" anos"</span>
+        );
+    }
+}
+
+<span class="cm">// Instanciar</span>
+<span class="ty">Pessoa</span> <span class="va">p</span> <span class="op">=</span> <span class="kw">new</span> <span class="ty">Pessoa</span>(<span class="st">"Ana"</span>, <span class="nu">30</span>);
+<span class="va">p</span>.<span class="me">apresentar</span>();</pre>
+            </div>
+            <div>
+              <div class="code-block">
+                <div class="code-title">Herança</div>
+                <pre><span class="kw">public class</span> <span class="ty">Funcionario</span> <span class="kw">extends</span> <span class="ty">Pessoa</span> {
+    <span class="kw">private</span> <span class="ty">double</span> <span class="va">salario</span>;
+
+    <span class="kw">public</span> <span class="me">Funcionario</span>(<span class="ty">String</span> <span class="va">n</span>, <span class="ty">int</span> <span class="va">i</span>, <span class="ty">double</span> <span class="va">s</span>) {
+        <span class="kw">super</span>(<span class="va">n</span>, <span class="va">i</span>); <span class="cm">// chama construtor pai</span>
+        <span class="kw">this</span>.<span class="va">salario</span> <span class="op">=</span> <span class="va">s</span>;
+    }
+
+    <span class="cm">// Override — sobrescreve método</span>
+    <span class="op">@</span><span class="ty">Override</span>
+    <span class="kw">public void</span> <span class="me">apresentar</span>() {
+        <span class="kw">super</span>.<span class="me">apresentar</span>();
+        <span class="ty">System</span>.<span class="me">out</span>.<span class="me">println</span>(<span class="st">"Salário: "</span> <span class="op">+</span> <span class="va">salario</span>);
+    }
+}</pre>
+              </div>
+              <br />
+              <div class="code-block">
+                <div class="code-title">Interface & Classe Abstrata</div>
+                <pre><span class="cm">// Interface</span>
+<span class="kw">public interface</span> <span class="ty">Voavel</span> {
+    <span class="kw">void</span> <span class="me">voar</span>(); <span class="cm">// obrigatório implementar</span>
+    <span class="kw">default void</span> <span class="me">planar</span>() { ... } <span class="cm">// opcional</span>
+}
+
+<span class="cm">// Classe abstrata</span>
+<span class="kw">public abstract class</span> <span class="ty">Animal</span> {
+    <span class="kw">public abstract void</span> <span class="me">falar</span>(); <span class="cm">// sem corpo</span>
+    <span class="kw">public void</span> <span class="me">respirar</span>() { ... } <span class="cm">// com corpo</span>
+}
+
+<span class="cm">// Implementar</span>
+<span class="kw">public class</span> <span class="ty">Pato</span> <span class="kw">extends</span> <span class="ty">Animal</span>
+                  <span class="kw">implements</span> <span class="ty">Voavel</span> {
+    <span class="kw">public void</span> <span class="me">falar</span>() { System.out.println(<span class="st">"Quack"</span>); }
+    <span class="kw">public void</span> <span class="me">voar</span>() { System.out.println(<span class="st">"Volando"</span>); }
+}</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXCEÇÕES -->
+      <section id="excecoes">
+        <div class="section-header">
+          <span class="section-icon">⚠️</span>
+          <h2>Exceções (Try-Catch)</h2>
+        </div>
+        <div class="section-body">
+          <div class="grid-2">
+            <div class="code-block">
+              <div class="code-title">try / catch / finally</div>
+              <pre><span class="kw">try</span> {
+    <span class="ty">int</span> <span class="va">result</span> <span class="op">=</span> <span class="nu">10</span> <span class="op">/</span> <span class="nu">0</span>; <span class="cm">// lança exceção</span>
+} <span class="kw">catch</span> (<span class="ty">ArithmeticException</span> <span class="va">e</span>) {
+    <span class="ty">System</span>.<span class="me">out</span>.<span class="me">println</span>(<span class="st">"Erro: "</span> <span class="op">+</span> <span class="va">e</span>.<span class="me">getMessage</span>());
+} <span class="kw">catch</span> (<span class="ty">Exception</span> <span class="va">e</span>) {
+    <span class="ty">System</span>.<span class="me">out</span>.<span class="me">println</span>(<span class="st">"Erro genérico"</span>);
+} <span class="kw">finally</span> {
+    <span class="cm">// Executa sempre (fechar recursos)</span>
+    <span class="ty">System</span>.<span class="me">out</span>.<span class="me">println</span>(<span class="st">"Fim do bloco"</span>);
+}
+
+<span class="cm">// Lançar exceção</span>
+<span class="kw">throw new</span> <span class="ty">IllegalArgumentException</span>(<span class="st">"Inválido!"</span>);
+
+<span class="cm">// Método que pode lançar</span>
+<span class="kw">public void</span> <span class="me">ler</span>() <span class="kw">throws</span> <span class="ty">IOException</span> { ... }</pre>
+            </div>
+            <div>
+              <div class="label">Exceções comuns</div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Exceção</th>
+                    <th>Quando ocorre</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="ty">NullPointerException</span></td>
+                    <td>Usar objeto null</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="ty">ArrayIndexOutOfBoundsException</span>
+                    </td>
+                    <td>Índice inválido</td>
+                  </tr>
+                  <tr>
+                    <td><span class="ty">ArithmeticException</span></td>
+                    <td>Divisão por zero</td>
+                  </tr>
+                  <tr>
+                    <td><span class="ty">ClassCastException</span></td>
+                    <td>Cast inválido</td>
+                  </tr>
+                  <tr>
+                    <td><span class="ty">NumberFormatException</span></td>
+                    <td>Converter string inválida</td>
+                  </tr>
+                  <tr>
+                    <td><span class="ty">IOException</span></td>
+                    <td>Erro de entrada/saída</td>
+                  </tr>
+                  <tr>
+                    <td><span class="ty">StackOverflowError</span></td>
+                    <td>Recursão infinita</td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="note warn">
+                ⚠️ Exceções que herdam de <code>RuntimeException</code> são
+                <em>unchecked</em> — não precisam ser declaradas com
+                <code>throws</code>.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COLEÇÕES -->
+      <section id="colecoes">
+        <div class="section-header">
+          <span class="section-icon">🗂️</span>
+          <h2>Coleções (Collections)</h2>
+        </div>
+        <div class="section-body">
+          <div class="grid-2">
+            <div class="code-block">
+              <div class="code-title">ArrayList (Lista dinâmica)</div>
+              <pre><span class="ty">ArrayList</span><span class="op">&lt;</span><span class="ty">String</span><span class="op">&gt;</span> <span class="va">lista</span> <span class="op">=</span>
+    <span class="kw">new</span> <span class="ty">ArrayList</span><span class="op">&lt;&gt;</span>();
+
+<span class="va">lista</span>.<span class="me">add</span>(<span class="st">"Java"</span>);
+<span class="va">lista</span>.<span class="me">add</span>(<span class="st">"Python"</span>);
+<span class="va">lista</span>.<span class="me">add</span>(<span class="nu">0</span>, <span class="st">"C++"</span>); <span class="cm">// inserir no índice</span>
+
+<span class="va">lista</span>.<span class="me">get</span>(<span class="nu">0</span>);       <span class="cm">// → "C++"</span>
+<span class="va">lista</span>.<span class="me">size</span>();       <span class="cm">// → 3</span>
+<span class="va">lista</span>.<span class="me">remove</span>(<span class="nu">1</span>);    <span class="cm">// remove por índice</span>
+<span class="va">lista</span>.<span class="me">contains</span>(<span class="st">"Java"</span>); <span class="cm">// → true</span>
+<span class="va">lista</span>.<span class="me">set</span>(<span class="nu">0</span>, <span class="st">"Go"</span>); <span class="cm">// substituir</span>
+<span class="va">lista</span>.<span class="me">clear</span>();      <span class="cm">// limpar tudo</span>
+
+<span class="cm">// Percorrer</span>
+<span class="kw">for</span> (<span class="ty">String</span> <span class="va">item</span> : <span class="va">lista</span>) {
+    <span class="ty">System</span>.<span class="me">out</span>.<span class="me">println</span>(<span class="va">item</span>);
+}
+<span class="cm">// Ou com lambda</span>
+<span class="va">lista</span>.<span class="me">forEach</span>(<span class="va">item</span> <span class="op">-&gt;</span> <span class="ty">System</span>.<span class="me">out</span>.<span class="me">println</span>(<span class="va">item</span>));</pre>
+            </div>
+            <div>
+              <div class="code-block">
+                <div class="code-title">HashMap (chave → valor)</div>
+                <pre><span class="ty">HashMap</span><span class="op">&lt;</span><span class="ty">String</span>, <span class="ty">Integer</span><span class="op">&gt;</span> <span class="va">map</span> <span class="op">=</span>
+    <span class="kw">new</span> <span class="ty">HashMap</span><span class="op">&lt;&gt;</span>();
+
+<span class="va">map</span>.<span class="me">put</span>(<span class="st">"idade"</span>, <span class="nu">25</span>);
+<span class="va">map</span>.<span class="me">put</span>(<span class="st">"ano"</span>, <span class="nu">2024</span>);
+
+<span class="va">map</span>.<span class="me">get</span>(<span class="st">"idade"</span>);          <span class="cm">// → 25</span>
+<span class="va">map</span>.<span class="me">containsKey</span>(<span class="st">"ano"</span>);   <span class="cm">// → true</span>
+<span class="va">map</span>.<span class="me">remove</span>(<span class="st">"ano"</span>);
+<span class="va">map</span>.<span class="me">size</span>();                 <span class="cm">// → 1</span>
+
+<span class="cm">// Percorrer</span>
+<span class="kw">for</span> (<span class="ty">Map.Entry</span><span class="op">&lt;</span><span class="ty">String</span>, <span class="ty">Integer</span><span class="op">&gt;</span> <span class="va">e</span> : <span class="va">map</span>.<span class="me">entrySet</span>()) {
+    <span class="ty">System</span>.<span class="me">out</span>.<span class="me">println</span>(<span class="va">e</span>.<span class="me">getKey</span>() <span class="op">+</span> <span class="st">": "</span> <span class="op">+</span> <span class="va">e</span>.<span class="me">getValue</span>());
+}</pre>
+              </div>
+              <br />
+              <div class="card">
+                <h3>Outras Coleções</h3>
+                <table>
+                  <tbody>
+                    <tr>
+                      <td><span class="tag purple">LinkedList</span></td>
+                      <td>Lista com inserção eficiente</td>
+                    </tr>
+                    <tr>
+                      <td><span class="tag green">HashSet</span></td>
+                      <td>Conjunto sem duplicatas</td>
+                    </tr>
+                    <tr>
+                      <td><span class="tag">TreeMap</span></td>
+                      <td>Map ordenado por chave</td>
+                    </tr>
+                    <tr>
+                      <td><span class="tag orange">Stack</span></td>
+                      <td>Pilha (LIFO)</td>
+                    </tr>
+                    <tr>
+                      <td><span class="tag green">Queue</span></td>
+                      <td>Fila (FIFO)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STRINGS -->
+      <section id="strings">
+        <div class="section-header">
+          <span class="section-icon">📝</span>
+          <h2>Strings — Métodos Úteis</h2>
+        </div>
+        <div class="section-body">
+          <div class="grid-2">
+            <div class="code-block">
+              <div class="code-title">Manipulação</div>
+              <pre><span class="ty">String</span> <span class="va">s</span> <span class="op">=</span> <span class="st">"  Hello, Java!  "</span>;
+
+<span class="va">s</span>.<span class="me">length</span>();                <span class="cm">// 18</span>
+<span class="va">s</span>.<span class="me">trim</span>();                  <span class="cm">// "Hello, Java!"</span>
+<span class="va">s</span>.<span class="me">toLowerCase</span>();           <span class="cm">// minúsculas</span>
+<span class="va">s</span>.<span class="me">toUpperCase</span>();           <span class="cm">// MAIÚSCULAS</span>
+<span class="va">s</span>.<span class="me">substring</span>(<span class="nu">2</span>, <span class="nu">7</span>);        <span class="cm">// "Hello"</span>
+<span class="va">s</span>.<span class="me">charAt</span>(<span class="nu">2</span>);              <span class="cm">// 'H'</span>
+<span class="va">s</span>.<span class="me">replace</span>(<span class="st">"Java"</span>, <span class="st">"World"</span>); <span class="cm">// troca</span>
+<span class="va">s</span>.<span class="me">contains</span>(<span class="st">"Java"</span>);       <span class="cm">// true</span>
+<span class="va">s</span>.<span class="me">startsWith</span>(<span class="st">"Hello"</span>);    <span class="cm">// false (tem espaço)</span>
+<span class="va">s</span>.<span class="me">endsWith</span>(<span class="st">"!"</span>);          <span class="cm">// false (tem espaço)</span>
+<span class="va">s</span>.<span class="me">indexOf</span>(<span class="st">"Java"</span>);        <span class="cm">// 9</span>
+<span class="va">s</span>.<span class="me">isEmpty</span>();              <span class="cm">// false</span>
+<span class="va">s</span>.<span class="me">isBlank</span>();               <span class="cm">// false (Java 11+)</span>
+
+<span class="cm">// Comparar (nunca use ==)</span>
+<span class="va">s</span>.<span class="me">equals</span>(<span class="st">"outro"</span>);
+<span class="va">s</span>.<span class="me">equalsIgnoreCase</span>(<span class="st">"hello"</span>);</pre>
+            </div>
+            <div>
+              <div class="code-block">
+                <div class="code-title">Conversões & StringBuilder</div>
+                <pre><span class="cm">// String → número</span>
+<span class="ty">int</span> <span class="va">n</span> <span class="op">=</span> <span class="ty">Integer</span>.<span class="me">parseInt</span>(<span class="st">"42"</span>);
+<span class="ty">double</span> <span class="va">d</span> <span class="op">=</span> <span class="ty">Double</span>.<span class="me">parseDouble</span>(<span class="st">"3.14"</span>);
+
+<span class="cm">// Número → String</span>
+<span class="ty">String</span> <span class="va">str</span> <span class="op">=</span> <span class="ty">String</span>.<span class="me">valueOf</span>(<span class="nu">42</span>);
+<span class="ty">String</span> <span class="va">str</span> <span class="op">=</span> <span class="ty">Integer</span>.<span class="me">toString</span>(<span class="nu">42</span>);
+
+<span class="cm">// Split</span>
+<span class="ty">String</span>[] <span class="va">partes</span> <span class="op">=</span> <span class="st">"a,b,c"</span>.<span class="me">split</span>(<span class="st">","</span>);
+
+<span class="cm">// Formatação</span>
+<span class="ty">String</span> <span class="va">f</span> <span class="op">=</span> <span class="ty">String</span>.<span class="me">format</span>(<span class="st">"Olá %s, você tem %d anos"</span>, <span class="va">nome</span>, <span class="va">idade</span>);
+
+<span class="cm">// StringBuilder (mais eficiente)</span>
+<span class="ty">StringBuilder</span> <span class="va">sb</span> <span class="op">=</span> <span class="kw">new</span> <span class="ty">StringBuilder</span>();
+<span class="va">sb</span>.<span class="me">append</span>(<span class="st">"Hello"</span>);
+<span class="va">sb</span>.<span class="me">append</span>(<span class="st">" World"</span>);
+<span class="va">sb</span>.<span class="me">insert</span>(<span class="nu">5</span>, <span class="st">","</span>);
+<span class="va">sb</span>.<span class="me">reverse</span>();
+<span class="ty">String</span> <span class="va">res</span> <span class="op">=</span> <span class="va">sb</span>.<span class="me">toString</span>();</pre>
+              </div>
+              <div class="note tip">
+                ✅ Use <code>StringBuilder</code> dentro de loops — concatenar
+                com <code>+</code> cria uma nova String a cada iteração.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ENTRADA DE DADOS -->
+      <section>
+        <div class="section-header">
+          <span class="section-icon">⌨️</span>
+          <h2>Entrada de Dados (Scanner) & Saída</h2>
+        </div>
+        <div class="section-body">
+          <div class="grid-2">
+            <div class="code-block">
+              <div class="code-title">Scanner — leitura do teclado</div>
+              <pre><span class="kw">import</span> <span class="va">java.util.Scanner</span>;
+
+<span class="ty">Scanner</span> <span class="va">sc</span> <span class="op">=</span> <span class="kw">new</span> <span class="ty">Scanner</span>(<span class="ty">System</span>.<span class="me">in</span>);
+
+<span class="ty">String</span>  <span class="va">texto</span> <span class="op">=</span> <span class="va">sc</span>.<span class="me">nextLine</span>();  <span class="cm">// lê linha inteira</span>
+<span class="ty">String</span>  <span class="va">word</span>  <span class="op">=</span> <span class="va">sc</span>.<span class="me">next</span>();      <span class="cm">// lê palavra</span>
+<span class="ty">int</span>     <span class="va">num</span>   <span class="op">=</span> <span class="va">sc</span>.<span class="me">nextInt</span>();   <span class="cm">// lê inteiro</span>
+<span class="ty">double</span>  <span class="va">dec</span>   <span class="op">=</span> <span class="va">sc</span>.<span class="me">nextDouble</span>();<span class="cm">// lê double</span>
+
+<span class="va">sc</span>.<span class="me">close</span>(); <span class="cm">// fechar ao final</span></pre>
+            </div>
+            <div class="code-block">
+              <div class="code-title">System.out — saída</div>
+              <pre><span class="ty">System</span>.<span class="me">out</span>.<span class="me">print</span>(<span class="st">"sem quebra de linha"</span>);
+<span class="ty">System</span>.<span class="me">out</span>.<span class="me">println</span>(<span class="st">"com quebra de linha"</span>);
+<span class="ty">System</span>.<span class="me">out</span>.<span class="me">printf</span>(<span class="st">"Nome: %s | Nota: %.2f%n"</span>, <span class="va">nome</span>, <span class="va">nota</span>);
+
+<span class="cm">// Formatadores printf</span>
+<span class="cm">// %s  → String</span>
+<span class="cm">// %d  → inteiro</span>
+<span class="cm">// %f  → float/double</span>
+<span class="cm">// %.2f → 2 casas decimais</span>
+<span class="cm">// %n  → quebra de linha</span>
+<span class="cm">// %b  → boolean</span></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ENUMS -->
+      <section>
+        <div class="section-header">
+          <span class="section-icon">🔖</span>
+          <h2>Enum & Records</h2>
+        </div>
+        <div class="section-body">
+          <div class="grid-2">
+            <div class="code-block">
+              <div class="code-title">Enum</div>
+              <pre><span class="kw">public enum</span> <span class="ty">Estacao</span> {
+    PRIMAVERA, VERAO, OUTONO, INVERNO
+}
+
+<span class="ty">Estacao</span> <span class="va">e</span> <span class="op">=</span> <span class="ty">Estacao</span>.<span class="va">VERAO</span>;
+
+<span class="kw">if</span> (<span class="va">e</span> <span class="op">==</span> <span class="ty">Estacao</span>.<span class="va">VERAO</span>) {
+    <span class="ty">System</span>.<span class="me">out</span>.<span class="me">println</span>(<span class="st">"Calor!"</span>);
+}
+
+<span class="cm">// Com valores</span>
+<span class="kw">public enum</span> <span class="ty">Planeta</span> {
+    MERCURIO(<span class="nu">3.303e+23</span>), TERRA(<span class="nu">5.976e+24</span>);
+
+    <span class="kw">private final</span> <span class="ty">double</span> <span class="va">massa</span>;
+    <span class="me">Planeta</span>(<span class="ty">double</span> <span class="va">massa</span>) { <span class="kw">this</span>.<span class="va">massa</span> <span class="op">=</span> <span class="va">massa</span>; }
+    <span class="kw">public</span> <span class="ty">double</span> <span class="me">getMassa</span>() { <span class="kw">return</span> <span class="va">massa</span>; }
+}</pre>
+            </div>
+            <div class="code-block">
+              <div class="code-title">Record (Java 16+)</div>
+              <pre><span class="cm">// Classe imutável de dados</span>
+<span class="kw">public record</span> <span class="ty">Ponto</span>(<span class="ty">int</span> <span class="va">x</span>, <span class="ty">int</span> <span class="va">y</span>) {}
+
+<span class="cm">// Gera automaticamente:</span>
+<span class="cm">// construtor, getters, equals, hashCode, toString</span>
+
+<span class="ty">Ponto</span> <span class="va">p</span> <span class="op">=</span> <span class="kw">new</span> <span class="ty">Ponto</span>(<span class="nu">3</span>, <span class="nu">5</span>);
+<span class="va">p</span>.<span class="me">x</span>();    <span class="cm">// → 3</span>
+<span class="va">p</span>.<span class="me">y</span>();    <span class="cm">// → 5</span>
+<span class="va">p</span>.<span class="me">toString</span>(); <span class="cm">// → "Ponto[x=3, y=5]"</span></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STRINGS -->
+      <section id="strings">
+        <div class="section-header">
+          <span class="section-icon">📝</span>
+          <h2>Strings</h2>
+        </div>
+        <div class="section-body">
+          <div class="grid-2">
+            <div>
+              <div class="label">Métodos Comuns</div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Método</th>
+                    <th>Descrição</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>length()</code></td>
+                    <td>Tamanho da string</td>
+                  </tr>
+                  <tr>
+                    <td><code>charAt(int)</code></td>
+                    <td>Caractere na posição</td>
+                  </tr>
+                  <tr>
+                    <td><code>substring(int, int)</code></td>
+                    <td>Substring</td>
+                  </tr>
+                  <tr>
+                    <td><code>indexOf(String)</code></td>
+                    <td>Índice da primeira ocorrência</td>
+                  </tr>
+                  <tr>
+                    <td><code>lastIndexOf(String)</code></td>
+                    <td>Índice da última ocorrência</td>
+                  </tr>
+                  <tr>
+                    <td><code>contains(String)</code></td>
+                    <td>Verifica se contém</td>
+                  </tr>
+                  <tr>
+                    <td><code>startsWith(String)</code></td>
+                    <td>Começa com</td>
+                  </tr>
+                  <tr>
+                    <td><code>endsWith(String)</code></td>
+                    <td>Termina com</td>
+                  </tr>
+                  <tr>
+                    <td><code>toUpperCase()</code></td>
+                    <td>Para maiúsculo</td>
+                  </tr>
+                  <tr>
+                    <td><code>toLowerCase()</code></td>
+                    <td>Para minúsculo</td>
+                  </tr>
+                  <tr>
+                    <td><code>trim()</code></td>
+                    <td>Remove espaços</td>
+                  </tr>
+                  <tr>
+                    <td><code>replace(char, char)</code></td>
+                    <td>Substitui caracteres</td>
+                  </tr>
+                  <tr>
+                    <td><code>split(String)</code></td>
+                    <td>Divide em array</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div>
+              <div class="code-block">
+                <div class="code-title">Exemplos de Uso</div>
+                <pre><span class="ty">String</span> <span class="va">texto</span> <span class="op">=</span> <span class="st">"Olá, Mundo!"</span>;
+
+<span class="va">texto</span>.<span class="me">length</span>();           <span class="cm">// → 12</span>
+<span class="va">texto</span>.<span class="me">charAt</span>(<span class="nu">0</span>);         <span class="cm">// → 'O'</span>
+<span class="va">texto</span>.<span class="me">substring</span>(<span class="nu">0</span>, <span class="nu">3</span>); <span class="cm">// → "Olá"</span>
+<span class="va">texto</span>.<span class="me">indexOf</span>(<span class="st">"Mundo"</span>); <span class="cm">// → 5</span>
+<span class="va">texto</span>.<span class="me">contains</span>(<span class="st">"Olá"</span>);  <span class="cm">// → true</span>
+<span class="va">texto</span>.<span class="me">toUpperCase</span>();     <span class="cm">// → "OLÁ, MUNDO!"</span>
+<span class="va">texto</span>.<span class="me">trim</span>();            <span class="cm">// remove espaços</span>
+
+<span class="cm">// Concatenação</span>
+<span class="ty">String</span> <span class="va">saudacao</span> <span class="op">=</span> <span class="st">"Olá"</span> <span class="op">+</span> <span class="st">" "</span> <span class="op">+</span> <span class="st">"João"</span>;
+<span class="ty">String</span> <span class="va">saudacao2</span> <span class="op">=</span> <span class="ty">String</span>.<span class="me">format</span>(<span class="st">"Olá, %s!"</span>, <span class="st">"João"</span>);
+
+<span class="cm">// Comparação</span>
+<span class="st">"abc"</span>.<span class="me">equals</span>(<span class="st">"ABC"</span>);     <span class="cm">// → false</span>
+<span class="st">"abc"</span>.<span class="me">equalsIgnoreCase</span>(<span class="st">"ABC"</span>); <span class="cm">// → true</span>
+
+<span class="cm">// StringBuilder (mutável)</span>
+<span class="ty">StringBuilder</span> <span class="va">sb</span> <span class="op">=</span> <span class="kw">new</span> <span class="ty">StringBuilder</span>();
+<span class="va">sb</span>.<span class="me">append</span>(<span class="st">"Olá"</span>).<span class="me">append</span>(<span class="st">" "</span>).<span class="me">append</span>(<span class="st">"Mundo"</span>);
+<span class="ty">String</span> <span class="va">resultado</span> <span class="op">=</span> <span class="va">sb</span>.<span class="me">toString</span>();</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>☕ Java Syntax Reference &mdash; Igor Polvora &copy; 2026</footer>
+  </body>
+</html>
